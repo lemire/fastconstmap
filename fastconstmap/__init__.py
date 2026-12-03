@@ -35,4 +35,4 @@ copy — see ``serialized_size``, ``write_into`` and ``from_buffer``.
 from ._fastconstmap import ConstMap, VerifiedConstMap, PairedVerifiedConstMap, NOT_FOUND
 
 __all__ = ["ConstMap", "VerifiedConstMap", "PairedVerifiedConstMap", "NOT_FOUND"]
-__version__ = "0.10.0"
+__version__ = "0.11.2"
