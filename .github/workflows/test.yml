@@ -31,6 +31,34 @@ jobs:
       - name: Run tests
         run: pytest tests/ -v
 
+  typing:
+    # Check the type stubs against the compiled module, and check typical
+    # calls with mypy.
+    name: Type stubs / Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.15"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install
+        run: python -m pip install . mypy typing_extensions
+
+      - name: Stubtest
+        run: python -m mypy.stubtest fastconstmap --ignore-disjoint-bases
+
+      - name: Type-check typical calls
+        # From another directory, so that mypy checks the installed package.
+        working-directory: tests
+        run: python -m mypy --strict typecheck_usage.py
+
   pyodide:
     # WebAssembly: 32-bit, no SIMD, no threads. cibuildwheel builds the
     # wheels and runs the tests in Node.

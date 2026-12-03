@@ -403,3 +403,16 @@ def test_hash_option(Map):
         assert view["k77"] == 231
     with pytest.raises(ValueError, match="xxh64"):
         Map(d, hash="sha1")
+
+
+def test_version_matches_package_metadata():
+    # __version__ is kept by hand in fastconstmap/__init__.py: it must follow
+    # the version in pyproject.toml.
+    import fastconstmap
+    from importlib.metadata import PackageNotFoundError, version
+
+    try:
+        expected = version("fastconstmap")
+    except PackageNotFoundError:
+        pytest.skip("fastconstmap is not installed")
+    assert fastconstmap.__version__ == expected
